@@ -1,0 +1,15 @@
+{
+  "concurrency": 8,
+  "num_requests": 200,
+  "total_output_tokens": 27205,
+  "wall_time_s": 79.024,
+  "output_throughput_tok_s": 344.26,
+  "ttft_p50_ms": 48.28,
+  "ttft_p99_ms": 54.84,
+  "mean_itl_ms": 15.69,
+  "mean_e2e_latency_s": 2.1713,
+  "p50_e2e_latency_s": 1.7868,
+  "p99_e2e_latency_s": 3.6552,
+  "tag": "grpo_bf16",
+  "model": "/home/ayush/caveman-rl/checkpoints/caveman-rl-bf16"
+}

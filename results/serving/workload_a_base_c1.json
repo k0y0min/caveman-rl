@@ -1,0 +1,15 @@
+{
+  "concurrency": 1,
+  "num_requests": 200,
+  "total_output_tokens": 328474,
+  "wall_time_s": 4926.599,
+  "output_throughput_tok_s": 66.67,
+  "ttft_p50_ms": 33.12,
+  "ttft_p99_ms": 35.36,
+  "mean_itl_ms": 14.96,
+  "mean_e2e_latency_s": 24.6329,
+  "p50_e2e_latency_s": 27.6715,
+  "p99_e2e_latency_s": 30.9038,
+  "tag": "base",
+  "model": "Qwen/Qwen3-1.7B"
+}

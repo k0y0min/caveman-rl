@@ -1,0 +1,15 @@
+{
+  "concurrency": 1,
+  "num_requests": 200,
+  "total_output_tokens": 27224,
+  "wall_time_s": 276.032,
+  "output_throughput_tok_s": 98.63,
+  "ttft_p50_ms": 23.06,
+  "ttft_p99_ms": 25.46,
+  "mean_itl_ms": 9.98,
+  "mean_e2e_latency_s": 1.3801,
+  "p50_e2e_latency_s": 1.1244,
+  "p99_e2e_latency_s": 4.2385,
+  "tag": "grpo_fp8",
+  "model": "/home/ayush/caveman-rl/checkpoints/caveman-rl-fp8"
+}

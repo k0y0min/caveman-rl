@@ -1,0 +1,14 @@
+{
+  "model": "checkpoints/caveman-rl-bf16",
+  "num_samples": 200,
+  "correct": 155,
+  "pass_at_1": 77.5,
+  "truncated_count": 2,
+  "avg_total_tokens": 135.78,
+  "avg_think_tokens": 127.44,
+  "avg_answer_tokens": 5.36,
+  "avg_filler_density": 0.0095,
+  "peak_vram_gb": 7.637,
+  "mean_latency_s": 0.1814,
+  "total_eval_s": 36.28
+}

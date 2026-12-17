@@ -1,0 +1,14 @@
+{
+  "model": "checkpoints/caveman-rl-awq",
+  "num_samples": 200,
+  "correct": 147,
+  "pass_at_1": 73.5,
+  "truncated_count": 2,
+  "avg_total_tokens": 142.46,
+  "avg_think_tokens": 134.11,
+  "avg_answer_tokens": 5.37,
+  "avg_filler_density": 0.0126,
+  "peak_vram_gb": 6.266,
+  "mean_latency_s": 0.0992,
+  "total_eval_s": 19.85
+}

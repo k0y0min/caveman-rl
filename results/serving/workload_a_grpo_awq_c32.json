@@ -1,0 +1,15 @@
+{
+  "concurrency": 32,
+  "num_requests": 200,
+  "total_output_tokens": 28675,
+  "wall_time_s": 22.944,
+  "output_throughput_tok_s": 1249.76,
+  "ttft_p50_ms": 58.04,
+  "ttft_p99_ms": 137.08,
+  "mean_itl_ms": 9.95,
+  "mean_e2e_latency_s": 1.4493,
+  "p50_e2e_latency_s": 1.2033,
+  "p99_e2e_latency_s": 4.7281,
+  "tag": "grpo_awq",
+  "model": "/home/ayush/caveman-rl/checkpoints/caveman-rl-awq"
+}

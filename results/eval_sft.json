@@ -1,0 +1,14 @@
+{
+  "model": "checkpoints/caveman-sft-bf16",
+  "num_samples": 200,
+  "correct": 162,
+  "pass_at_1": 81.0,
+  "truncated_count": 2,
+  "avg_total_tokens": 144.71,
+  "avg_think_tokens": 136.37,
+  "avg_answer_tokens": 5.36,
+  "avg_filler_density": 0.0102,
+  "peak_vram_gb": 7.637,
+  "mean_latency_s": 0.1828,
+  "total_eval_s": 36.56
+}

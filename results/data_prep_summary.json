@@ -1,0 +1,17 @@
+{
+  "gsm8k_test_count": 200,
+  "gsm8k_test_sample_indices": [
+    1309,
+    228,
+    51,
+    563,
+    501,
+    457,
+    285,
+    209,
+    1116,
+    178
+  ],
+  "sft_count": 1000,
+  "grpo_count": 1800
+}

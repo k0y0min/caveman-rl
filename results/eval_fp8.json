@@ -1,0 +1,14 @@
+{
+  "model": "checkpoints/caveman-rl-fp8",
+  "num_samples": 200,
+  "correct": 150,
+  "pass_at_1": 75.0,
+  "truncated_count": 3,
+  "avg_total_tokens": 146.08,
+  "avg_think_tokens": 137.82,
+  "avg_answer_tokens": 5.29,
+  "avg_filler_density": 0.0102,
+  "peak_vram_gb": 6.272,
+  "mean_latency_s": 0.1367,
+  "total_eval_s": 27.34
+}
