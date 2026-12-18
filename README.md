@@ -66,6 +66,123 @@ Configuration: `prefix-len=2048`, `suffix-len=256`, `num-prefixes=4`, `output-le
 
 ---
 
+## Qualitative Before vs. After Examples
+
+Side-by-side outputs from `results/preds_base.json`, `results/preds_sft.json`, `results/preds_grpo.json`, and `results/preds_awq.json` on `results/gsm8k_test_200.json` show how stock `Qwen/Qwen3-1.7B` loops or over-verifies inside `<think>...</think>`, whereas post-trained models use terse step-by-step arithmetic and emit `#### <number>`.
+
+### Example 1 — Multi-Step Reasoning Without Overthinking (`index=563`, Ground Truth: `12`)
+
+> **Prompt:** James decides to buy birthday candles for his 2 sons.  One of them is 12 and the other is 4 years younger.  A pack of 5 candles costs $3.  How much does James spend on candles?
+
+- **Base (`Qwen/Qwen3-1.7B`, BF16)** — `2,048` tokens (`2,047` think / `0` answer), `finish_reason: length`, prediction: `null` (**incorrect**)
+
+```text
+<think>
+Okay, let's see. James has two sons. One is 12 years old, and the other is 4 years younger. So, first, I need to figure out the age of the second son. If the older one is 12, then the younger one is 12 minus 4, which is 8. So, the two sons are 12 and 8 years old. 
+
+Now, the problem is about buying birthday candles for them. But wait, how many candles does he need? The question says he buys candles for his 2 sons. But does that mean he needs one candle per son? Or does it depend on their ages? Hmm. Wait, the problem says "birthday candles for his 2 sons." Typically, a birthday candle is one per person, but maybe there's a different interpretation. ...
+...
+"A pack of 5 candles costs $3. How much does James spend on candles?"
+
+So, the problem is asking
+```
+
+- **Stage 1: SFT (`caveman-sft-bf16`)** — `109` tokens (`101` think / `5` answer), `finish_reason: stop`, prediction: `12` (**correct**, **18.8x** fewer tokens)
+
+```text
+<think>
+James has 2 sons. One is 12, other is 4 years younger. So, other son is $12 - 4 = 8$. Total age = $12 + 8 = 20$. Need candles for 20 years. Candles per pack = 5. Total packs = $20 \div 5 = 4$. Cost per pack = $3. Total cost = $4 \times 3 = 12$.
+</think>
+
+#### 12
+```
+
+- **Stage 2: GRPO (`caveman-rl-bf16`)** — `125` tokens (`117` think / `5` answer), `finish_reason: stop`, prediction: `12` (**correct**, **16.4x** fewer tokens)
+
+```text
+<think>
+First, find age of other son. One son is 12, other is 4 years younger. So, other son is $12 - 4 = 8$ years old. Now, total candles needed. One son gets 12 candles, other gets 8 candles. Total candles = $12 + 8 = 20$. Cost per pack = $3, 5 candles per pack. Need packs = $20 \div 5 = 4$. Total cost = $4 \times 3 = 12$.
+</think>
+
+#### 12
+```
+
+- **Stage 3: AWQ (`caveman-rl-awq`)** — `149` tokens (`142` think / `4` answer), `finish_reason: stop`, prediction: `3` (**incorrect** — stays concise but misreads `"pack of 5"` as `"Candles per year is 5"`, reflecting the 4-bit quantization trade-off)
+
+```text
+<think>
+James has 2 sons. One is 12, other is 4 years younger. So, other son is $12 - 4 = 8$ years old. Total age of sons is $12 + 8 = 20$ years. Candles needed for 20 years. Candles per year is 5. So, total candles = $20 \times 5 = 100$. Cost per 100 candles is $3$. So, cost per candle is $3 \div 100 = 0.03$. Total cost = $100 \times 0.03 = 3$.
+</think>
+
+#### 3
+```
+
+### Example 2 — Eliminating Redundant Self-Checks (`index=1116`, Ground Truth: `60`)
+
+> **Prompt:** Last year there were 50 students enrolled in a calligraphy class. This year, there was a 20% increase in enrollment. How many students are enrolled this year in the calligraphy class?
+
+- **Base (`Qwen/Qwen3-1.7B`, BF16)** — `900` tokens (`715` think / `182` answer), `finish_reason: stop`, prediction: `60` (**correct**)
+
+```text
+<think>
+Okay, let's see. The problem says that last year there were 50 students in a calligraphy class. This year, there's a 20% increase in enrollment. I need to find out how many students are enrolled this year. Hmm, percentages can sometimes be tricky, but let me think step by step.
+...
+Wait, just to make sure I didn't make a mistake in the percentage calculation. 20% is 0.2, so 50 times 0.2 is 10. Then 50 + 10 is 60. Yep. 
+...
+**Final Answer**
+The number of students enrolled this year in the calligraphy class is \boxed{60}.
+</think>
+
+To determine the number of students enrolled in the calligraphy class this year, we start with the information that last year there were 50 students, and this year there is a **20% increase** in enrollment.
+...
+### Final Answer
+
+The number of students enrolled in the calligraphy class this year is:
+
+$$
+\boxed{60}
+$$
+```
+
+- **Stage 1: SFT (`caveman-sft-bf16`)** — `71` tokens (`63` think / `5` answer), `finish_reason: stop`, prediction: `60` (**correct**, **12.7x** fewer tokens)
+
+```text
+<think>
+Last year 50 students. 20% increase. 
+First, find 20% of 50. 
+20% = $0.20 \times 50 = 10$.
+Increase = $50 + 10 = 60$.
+</think>
+
+#### 60
+```
+
+- **Stage 2: GRPO (`caveman-rl-bf16`)** — `63` tokens (`55` think / `5` answer), `finish_reason: stop`, prediction: `60` (**correct**, **14.3x** fewer tokens)
+
+```text
+<think>
+Last year 50 students. 20% increase. 
+20% of 50 = $0.20 \times 50 = 10$.
+New enrollment = $50 + 10 = 60$.
+</think>
+
+#### 60
+```
+
+- **Stage 3: AWQ (`caveman-rl-awq`)** — `68` tokens (`60` think / `5` answer), `finish_reason: stop`, prediction: `60` (**correct**, **13.2x** fewer tokens)
+
+```text
+<think>
+Last year: 50 students. Increase: 20%. 
+First, calculate increase: $50 \times 0.20 = 10$.
+Then, add increase to last year's count: $50 + 10 = 60$.
+</think>
+
+#### 60
+```
+
+---
+
 ## Project Structure
 
 ```
